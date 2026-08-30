@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/*
+  Sistema visual de Kokoro.
+
+  Editorial antes que "app": crema, tinta y un unico acento borgona. La ropa es
+  lo unico que aporta color saturado en pantalla, asi que la interfaz se corre
+  del camino a proposito.
+*/
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-display: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+
+  --color-bone: #faf7f2;
+  --color-paper: #ffffff;
+  --color-ink: #17130f;
+  --color-muted: #7a716a;
+  --color-line: #e7dfd5;
+  --color-accent: #8c2f4d;
+  --color-accent-soft: #f3e4e8;
+}
+
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-2: #f4efe7;
+  --ink: #17130f;
+  --ink-soft: #4a423b;
+  --muted: #7a716a;
+  --line: #e7dfd5;
+  --line-strong: #d6cabb;
+  --accent: #8c2f4d;
+  --accent-ink: #ffffff;
+  --accent-soft: #f6e7ec;
+
+  --fit-tight: #b4342b;
+  --fit-snug: #b8801a;
+  --fit-perfect: #2c7a58;
+  --fit-loose: #3f74a8;
+  --fit-very-loose: #6b5fa8;
+
+  --avatar-skin: #d9c4b0;
+  --avatar-line: #b9a08c;
+  --shadow-sm: 0 1px 2px rgb(23 19 15 / 0.06);
+  --shadow-md: 0 6px 24px -8px rgb(23 19 15 / 0.16);
+  --shadow-lg: 0 24px 60px -20px rgb(23 19 15 / 0.28);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+
+  --bg: #14110f;
+  --surface: #1d1917;
+  --surface-2: #262120;
+  --ink: #f4efe8;
+  --ink-soft: #d3c9c0;
+  --muted: #9c918a;
+  --line: #332c28;
+  --line-strong: #463d38;
+  --accent: #e0899f;
+  --accent-ink: #241016;
+  --accent-soft: #37232a;
+
+  --fit-tight: #e0705f;
+  --fit-snug: #d9a63f;
+  --fit-perfect: #62b993;
+  --fit-loose: #7aa9d8;
+  --fit-very-loose: #9d92d6;
+
+  --avatar-skin: #6a5548;
+
+  color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #14110f;
+  --surface: #1d1917;
+  --surface-2: #262120;
+  --ink: #f4efe8;
+  --ink-soft: #d3c9c0;
+  --muted: #9c918a;
+  --line: #332c28;
+  --line-strong: #463d38;
+  --accent: #e0899f;
+  --accent-ink: #241016;
+  --accent-soft: #37232a;
+
+  --fit-tight: #e0705f;
+  --fit-snug: #d9a63f;
+  --fit-perfect: #62b993;
+  --fit-loose: #7aa9d8;
+  --fit-very-loose: #9d92d6;
+
+  --avatar-skin: #6a5548;
+
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--line);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.hairline {
+  border-color: var(--line);
+}
+
+/* Foco visible y consistente en toda la app. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Scroll horizontal contenido, nunca en el body. */
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+@keyframes kokoro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: kokoro-rise 0.32s cubic-bezier(0.16, 0.84, 0.44, 1) both;
+}
+
+@keyframes kokoro-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade {
+  animation: kokoro-fade 0.4s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
